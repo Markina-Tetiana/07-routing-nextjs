@@ -9,22 +9,28 @@ import Pagination from '@/components/Pagination/Pagination';
 import Modal from '@/components/Modal/Modal';
 import NoteForm from '@/components/NoteForm/NoteForm';
 import { fetchNotes, type FetchNotesResponse } from '@/lib/api';
+
 import css from './NotesPage.module.css';
 
 const PER_PAGE = 12;
 
-function NotesClient() {
+interface NotesClientProps {
+  tag?: string;
+}
+
+function NotesClient({ tag }: NotesClientProps) {
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState('');
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const { data, isLoading, isError } = useQuery<FetchNotesResponse>({
-    queryKey: ['notes', page, search],
+    queryKey: ['notes', page, search, tag],
     queryFn: () =>
       fetchNotes({
         page,
         perPage: PER_PAGE,
         search,
+        tag,
       }),
     placeholderData: keepPreviousData,
   });

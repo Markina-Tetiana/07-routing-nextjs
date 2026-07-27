@@ -17,7 +17,7 @@ export interface FetchNotesParams {
   page: number;
   perPage: number;
   search?: string;
-  tag?: NoteTag;
+  tag?: string;
   sortBy?: NoteSortBy;
 }
 
@@ -44,8 +44,8 @@ export const fetchNotes = async ({
       page,
       perPage,
       search,
-      tag,
-      sortBy,
+      ...(tag ? { tag } : {}),
+      ...(sortBy ? { sortBy } : {}),
     },
   });
   return response.data;
